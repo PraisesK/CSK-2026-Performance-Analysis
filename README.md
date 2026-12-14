@@ -10,9 +10,6 @@
 
 **Season record: 6 wins, 8 losses (42.86% win rate). Home 4W-3L, away 2W-5L.**
 
-
-<!-- Uncomment once the dashboard is published to web:
-🔗 **[Open the live Power BI dashboard](PASTE-LINK-HERE)**
 -->
 
 > **Headline finding:** CSK lost all 5 matches in which they lost 3+ powerplay wickets, and won 6 of the 7 matches in which they took 3+ wickets in the middle overs (and none of the other 7). The season was decided by early wickets on both sides of the ball.
