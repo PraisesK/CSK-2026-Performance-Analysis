@@ -10,15 +10,12 @@
 
 **Season record: 6 wins, 8 losses (42.86% win rate). Home 4W-3L, away 2W-5L.**
 
-📄 **[Read the one-page summary (PDF)](CSK_2026_One_Page_Summary.pdf)**
 
 <!-- Uncomment once the dashboard is published to web:
 🔗 **[Open the live Power BI dashboard](PASTE-LINK-HERE)**
 -->
 
 > **Headline finding:** CSK lost all 5 matches in which they lost 3+ powerplay wickets, and won 6 of the 7 matches in which they took 3+ wickets in the middle overs (and none of the other 7). The season was decided by early wickets on both sides of the ball.
-
-*Unofficial, fan-built analysis of public data. Not affiliated with Chennai Super Kings or the IPL.*
 
 ---
 
@@ -31,9 +28,10 @@
 
 **New: Batting Positions page.** Click any CSK batter and every visual updates to show where he batted, how many runs he scored there, how fast, and which bowling types dismissed him.
 
-<!-- Replace with your own uploaded image links (drag the screenshots into a GitHub issue or the README editor to get URLs) -->
-<img width="1165" height="651" alt="Batting Positions page: Sarfaraz Khan selected" src="Screenshots/batting_positions_sarfaraz_khan.png" />
-<img width="1165" height="651" alt="Batting Positions page: Kartik Sharma selected" src="Screenshots/batting_positions_kartik_sharma.png" />
+<img width="1163" height="650" alt="Screenshot 2026-12-09 140928" src="https://github.com/user-attachments/assets/e2336114-1924-4db5-bfef-1079ee4064c5" />
+<img width="1162" height="657" alt="Screenshot 2026-12-09 140603" src="https://github.com/user-attachments/assets/d48b3f97-e658-4628-8fa7-a356a97e5693" />
+
+
 
 ---
 
