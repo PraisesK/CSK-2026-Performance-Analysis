@@ -6,7 +6,7 @@
 
 # 🏏 CSK 2026 Performance Analysis
 
-**What decided Chennai Super Kings' IPL 2026 season?** A ball-by-ball analysis of all 14 matches, built as a full pipeline from raw delivery data to a 7-page interactive Power BI report, with every finding traced back to a SQL query.
+**What decided Chennai Super Kings' IPL 2026 season?** A ball-by-ball analysis of all 14 matches, built as a full pipeline from raw delivery data to an 8-page interactive Power BI report, with every finding traced back to a SQL query or a DAX measure.
 
 **Season record: 6 wins, 8 losses (42.86% win rate). Home 4W-3L, away 2W-5L.**
 
@@ -28,6 +28,12 @@
 <img width="1115" height="635" alt="Match closeness dashboard" src="https://github.com/user-attachments/assets/b060ebe1-e5a4-4cd0-a76c-2a5a06ab2bb6" />
 <img width="1120" height="631" alt="Samson impact and recommendations dashboard" src="https://github.com/user-attachments/assets/785b430c-9621-4fea-b66f-8c80f8202962" />
 <img width="1121" height="627" alt="Bowling combination dashboard" src="https://github.com/user-attachments/assets/c6ddaa75-bc20-4796-9e8f-fa8954d41701" />
+
+**New: Batting Positions page.** Click any CSK batter and every visual updates to show where he batted, how many runs he scored there, how fast, and which bowling types dismissed him.
+
+<!-- Replace with your own uploaded image links (drag the screenshots into a GitHub issue or the README editor to get URLs) -->
+<img width="1165" height="651" alt="Batting Positions page: Sarfaraz Khan selected" src="Screenshots/batting_positions_sarfaraz_khan.png" />
+<img width="1165" height="651" alt="Batting Positions page: Kartik Sharma selected" src="Screenshots/batting_positions_kartik_sharma.png" />
 
 ---
 
@@ -102,15 +108,75 @@ Several batters were used in roles that did not match their output. Shivam Dube 
 
 3 straight losses to open, then 4 wins in the next 6, then 2 wins in the final 5. The heaviest defeat of the season (89 runs) came in the last match.
 
+### 11. The top two slots were fixed, but positions 3 and 4 were a revolving door
+
+Samson (475 runs, SR 165.5) opened in all 14 matches and Ruturaj Gaikwad (337 runs, SR 123.4) batted at 2 in all 14. Below them, the order was never settled:
+
+| Position | Batters used (matches) | Different batters |
+|---|---|---|
+| 3 | Ayush Mhatre (6), Urvil Patel (6), Sarfaraz Khan (1), Matthew Short (1) | 4 |
+| 4 | Kartik Sharma (5), Sarfaraz Khan (3), Shivam Dube (3), Dewald Brevis (1), Matthew Short (1), Urvil Patel (1) | 6 |
+
+At position 3, Mhatre scored more per innings (201 runs in 6, avg 33.5, SR 177.9) while Patel scored faster (129 runs in 6, avg 21.5, SR 208). At position 4, Kartik Sharma had the most innings and runs (218 in 5 matches, SR 143), while Sarfaraz Khan scored faster in a smaller sample (67 in 3 matches, SR 176).
+
+### 12. Several batters were moved between positions, and results varied by slot
+
+| Batter | Matches | Runs | SR | Positions batted (matches) | Best position* |
+|---|---|---|---|---|---|
+| Sanju Samson | 14 | 475 | 165.5 | 1 (14) | 1 |
+| Ruturaj Gaikwad | 14 | 337 | 123.4 | 2 (14) | 2 |
+| Ayush Mhatre | 6 | 201 | 177.9 | 3 (6) | 3 |
+| Urvil Patel | 7 | 129 | 201.6 | 3 (6), 4 (1) | 3 |
+| Sarfaraz Khan | 7 | 161 | 169.5 | 3 (1), 4 (3), 5 (2), 6 (1) | 6 (1 match) |
+| Kartik Sharma | 11 | 295 | 136.6 | 4 (5), 5 (3), 6 (2), 7 (1) | 4 |
+| Dewald Brevis | 8 | 151 | 128.0 | 4 (1), 5 (5), 6 (2) | 4 (1 match) |
+| Matthew Short | 3 | 60 | 117.7 | 3 (1), 4 (1), 5 (1) | 3 (1 match) |
+| Prashant Veer | 5 | 91 | 135.8 | 6 (1), 7 (4) | 6 (1 match) |
+| Shivam Dube | 12 | 270 | 158.8 | 4 (3), 6 (5), 7 (4) | 7 |
+| Jamie Overton | 6 | 136 | 158.1 | 7 (2), 8 (4) | 8 |
+| Anshul Kamboj | 4 | 59 | 155.3 | 8 (1), 9 (2), 11 (1) | 8 (1 match) |
+
+*\*Best position = highest impact score (average runs per innings x strike rate / 100) at that position. See "How the Batting Positions page works". Where the best position rests on a single match, it is flagged, and should be read as indicative only.*
+
+Notable splits:
+- **Shivam Dube** scored at SR 202 at position 7 (89 runs in 4 matches) but only SR 137 at position 6 (111 runs in 5 matches).
+- **Dewald Brevis** was steady at 5 (102 runs, SR 136 in 5 matches) but struggled at 6 (8 runs, SR 57 in 2 matches).
+- **Kartik Sharma** was best at 4 (SR 143) and slower at 5 and 6 (SR 124 and 106).
+
+### 13. Which bowling types dismissed CSK batters
+
+Across the 50 dismissals with a known bowling style, right-arm fast was the most common type (17), followed by left-arm orthodox (10), right-arm fast-medium (7) and right-arm medium-fast (7). For individual batters:
+- **Sanju Samson:** right-arm fast dismissed him most often (5).
+- **Ruturaj Gaikwad:** right-arm fast (4) and left-arm orthodox (3).
+- **Kartik Sharma:** right-arm fast (3) and left-arm orthodox (2).
+- **Sarfaraz Khan:** left-arm orthodox (3).
+- **Shivam Dube:** right-arm medium-fast (3).
+
+*Dismissal counts per batter are small (mostly 1-5), so these show tendencies, not fixed weaknesses.*
+
 ---
 
 ## Recommendations (hypotheses worth testing)
 
 1. **Protect Sanju Samson through the powerplay.** CSK won 4 of 4 when he survived it and 2 of 10 when he didn't. Worth testing whether batting-order changes can improve his survival rate.
-2. **Define clear roles across the whole batting order, not just the top.** Several players suited to one position were used out of position.
+2. **Define clear roles across the whole batting order, not just the top.** Several players suited to one position were used out of position. Positions 3 and 4 used four and six different batters across 14 matches, so settling these two slots is the clearest place to start.
 3. **Use one designated finisher instead of splitting death-overs duty.** Sarfaraz Khan, Samson and Kartik Sharma hit boundaries more efficiently than Dube in that phase (small ball counts, so treat as indicative).
 4. **Field Overton and Hosein together consistently.** Without both, middle-overs wicket-taking went flat and the attack became one-dimensional.
 5. **Manage fitness and availability proactively.** Around 6 players missed stretches of the season, reshaping the XI repeatedly.
+
+---
+
+## How the Batting Positions page works
+
+The raw data has no batting-position field, so it is derived in DAX from the ball-by-ball table.
+
+- **Batter Positions** (calculated table): one row per batter per innings per match. Position is the order in which each batter first faced a ball in that innings. Runs and balls (excluding wides) are summed per row.
+- **CSK Batters** (calculated table): a one-column lookup of CSK batters. It acts as the hub of a star schema, so one click on a batter filters the positions table and the dismissals table together without ambiguous relationship paths.
+- **Strike Rate** = total runs / total balls x 100, calculated at whatever position or batter is selected.
+- **Avg Runs** = total runs / matches played at that position.
+- **Impact Score** = Avg Runs x Strike Rate / 100. This rewards a position only when the batter scores a lot there and scores fast, and does not depend on how many matches he played there.
+- **Best Position** = the position with the highest Impact Score for the selected batter. It shows a prompt until exactly one batter is selected.
+- **Visuals:** summary cards (matches, runs, strike rate, best position), runs and strike rate by position, matches batted by position, average runs against each bowling style, dismissals by bowling style, and a phase heat-map (powerplay, middle, death strike rate).
 
 ---
 
@@ -121,7 +187,7 @@ Python (pandas, Google Colab)  ->  MySQL (CTEs, window functions)  ->  Power BI 
         cleaning                      querying / analysis                  visualization
 ```
 
-Raw ball-by-ball data (`ipl_2026_deliveries.csv`, cross-referenced against `matches.csv`) is filtered down to CSK's 14 matches in Python, loaded into MySQL for analysis with CTEs and window functions, then visualized in Power BI via CSV export.
+Raw ball-by-ball data (`ipl_2026_deliveries.csv`, cross-referenced against `matches.csv`) is filtered down to CSK's 14 matches in Python, loaded into MySQL for analysis with CTEs and window functions, then visualized in Power BI via CSV export. The Batting Positions page adds a DAX layer on top, deriving batting positions from the delivery table.
 
 ## Repository structure
 
@@ -135,7 +201,7 @@ Raw ball-by-ball data (`ipl_2026_deliveries.csv`, cross-referenced against `matc
 │   ├── 02_schema_setup_and_win_rate_queries.sql   <- schema, powerplay & combination queries
 │   └── 03_advanced_analysis_window_functions.sql  <- CTEs, DENSE_RANK, full batting audit
 ├── Power BI/
-│   ├── CSK_2026_Performance_Analysis.pbix         <- 7-page report
+│   ├── CSK_2026_Performance_Analysis.pbix         <- 8-page report
 │   └── key_measures.md                            <- DAX measures + bugs fixed, with before/after
 └── Screenshots/
     └── *.png                                      <- dashboard views
@@ -147,25 +213,28 @@ Raw ball-by-ball data (`ipl_2026_deliveries.csv`, cross-referenced against `matc
 2. Run the Python script to filter to CSK's 14 matches and build the match-result table.
 3. Run the SQL scripts in order (`02_...` then `03_...`) in MySQL.
 4. Export the result tables to CSV and open the `.pbix` in Power BI Desktop (refresh the CSV source paths if needed).
+5. The `Batter Positions` and `CSK Batters` tables are calculated in DAX inside the `.pbix`, so they rebuild automatically on refresh. Check that the team name in the `CSK Batters` filter matches how it is written in your data.
 
 ## Data
 
 - **Source:** ball-by-ball delivery data for all of CSK's 14 matches in the 2026 season (Kaggle), plus a `matches.csv` metadata file.
 - **Verification:** all 14 match results were manually cross-checked against official Cricbuzz scorecards. Two matches had a scoring discrepancy from a double-counted `extras` column and were corrected by hand (see `Power BI/key_measures.md`).
-- **Supplementary data:** the raw data has no `bowler_type` field (bowling style belongs to the player, not the delivery). A manual lookup table (bowler -> Pace/Spin) was built for all 62 distinct bowlers who dismissed a CSK batter, used to show which bowlers dismissed CSK most often (Rabada, Siraj and Malinga topped the list) and the pace/spin split for each CSK batter.
+- **Supplementary data:** the raw data has no `bowler_type` field (bowling style belongs to the player, not the delivery). A manual lookup table (bowler -> Pace/Spin) was built for all 62 distinct bowlers who dismissed a CSK batter, used to show which bowlers dismissed CSK most often (Rabada, Siraj and Malinga topped the list) and the pace/spin split for each CSK batter. The Batting Positions page uses a related bowling-style field (for example right-arm fast, left-arm orthodox) for its dismissal charts.
 
 ## Skills demonstrated
 
 - **Python:** data cleaning and transformation with pandas
 - **SQL (MySQL):** CTEs, window functions (`DENSE_RANK`, `ROW_NUMBER`), multi-step analysis
-- **Power BI:** Power Query, DAX measures, 7-page report design
+- **Power BI:** Power Query, DAX measures and calculated tables, star-schema modelling, cross-filtering, 8-page report design
 - **Analytical practice:** data validation against an external source, sample-size awareness, turning findings into recommendations
 
 ## Limitations
 
-- **Small sample.** 14 matches in total, with some splits down to n=1. Rates are shown with match counts for that reason.
+- **Small sample.** 14 matches in total, with some splits down to n=1. Rates are shown with match counts for that reason. Several "best position" results on the Batting Positions page rest on a single match and are flagged in Finding 12.
 - **Association, not causation.** Opposition strength, venue, toss and batting first vs chasing were not controlled for.
 - **Overlapping findings.** Samson's powerplay dismissals are part of the powerplay wickets lost, so Findings 2 and 3 are related.
+- **Batting position is inferred, not official.** It is the order in which batters first faced a ball, not the scorecard batting order. A batter who came in but never faced a ball is not counted, and an opener who started at the non-striker's end can appear one slot lower in an innings.
+- **Position charts with no batter selected.** The unfiltered position charts and cards (for example "74 matches") include every team in the delivery table. Select a CSK batter for CSK-only figures.
 - **Public data only.** No tracking, ball-speed, pitch or fitness data.
 - **Power BI uses CSV exports,** not a live MySQL connection (the required MySQL Connector/NET version wasn't available), so pre-aggregated CSVs are loaded directly.
 - **Bowler pace/spin lookup** is trimmed to a few example rows in the SQL comments (the full list covers 62 bowlers). Extend it if you fork this for another team or season.
@@ -173,8 +242,9 @@ Raw ball-by-ball data (`ipl_2026_deliveries.csv`, cross-referenced against `matc
 ## Next steps
 
 - Extend to multiple IPL seasons to test whether these patterns hold.
-- Compare CSK against the other nine teams to see if the powerplay and middle-overs patterns are CSK-specific or league-wide.
+- Compare CSK against the other nine teams to see if the powerplay, middle-overs and batting-position patterns are CSK-specific or league-wide.
 - Control for batting first vs chasing, venue and opposition.
+- Replace the inferred batting position with the official scorecard order.
 - Build a simple win-probability model from powerplay state.
 
 ---
@@ -182,10 +252,6 @@ Raw ball-by-ball data (`ipl_2026_deliveries.csv`, cross-referenced against `matc
 ## Author
 
 **Praises Kalintha** | Data Analyst (SQL, Power BI, Python)
-
-📧 kalinthapraises777@gmail.com
-💼 [LinkedIn](https://www.linkedin.com/in/praises-kalintha-30a621354)
-🐙 [GitHub](https://github.com/PraisesKalintha)
 
 Feedback is welcome. If you spot an error or have suggestions, please open an issue or message me.
 📧 kalinthapraises777@gmail.com
