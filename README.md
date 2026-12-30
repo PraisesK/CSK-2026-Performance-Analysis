@@ -27,11 +27,11 @@
 
 **New: Batting Positions page.** Click any CSK batter and every visual updates to show where he batted, how many runs he scored there, how fast, and which bowling types dismissed him.
 
-
-<img width="1158" height="657" alt="Screenshot 2026-12-09 140516" src="https://github.com/user-attachments/assets/d25835a9-3b01-4b24-8526-0132e375f878" />
-
-
-
+<img width="1162" height="655" alt="Screenshot 2026-12-09 140649" src="https://github.com/user-attachments/assets/4ad2e4be-bd9f-4abc-a47c-866114567a02" />
+<img width="1163" height="650" alt="Screenshot 2026-12-09 140928" src="https://github.com/user-attachments/assets/0f01c6f2-5ad2-42cd-9faf-fd90e5f9ffff" />
+<img width="1162" height="658" alt="Screenshot 2026-12-09 141017" src="https://github.com/user-attachments/assets/c05a1f5c-0bed-4750-967f-9cdb403ae4f0" />
+<img width="1162" height="657" alt="Screenshot 2026-12-09 140603" src="https://github.com/user-attachments/assets/bba1cb85-1803-469b-871f-8e7058624d51" />
+<img width="1158" height="653" alt="Screenshot 2026-12-09 140741" src="https://github.com/user-attachments/assets/0853de1b-91f8-447f-9f41-0bfabc6aa3d1" />
 
 
 ---
