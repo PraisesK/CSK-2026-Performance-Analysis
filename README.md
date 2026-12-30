@@ -25,7 +25,7 @@
 
 
 
-**New: Batting Positions page.** Click any CSK batter and every visual updates to show where he batted, how many runs he scored there, how fast, and which bowling types dismissed him.
+**New: Batting Positions page. Click any CSK batter and every visual updates to show where he batted, how many runs he scored there, how fast, and which bowling types dismissed him**.
 
 <img width="1162" height="655" alt="Screenshot 2026-12-09 140649" src="https://github.com/user-attachments/assets/4ad2e4be-bd9f-4abc-a47c-866114567a02" />
 <img width="1163" height="650" alt="Screenshot 2026-12-09 140928" src="https://github.com/user-attachments/assets/0f01c6f2-5ad2-42cd-9faf-fd90e5f9ffff" />
